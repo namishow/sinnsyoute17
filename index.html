@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本史探究 小テスト：平安時代の文化(1)(2)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            background: linear-gradient(135deg, #4c1d95 0%, #7e22ce 45%, #be185d 100%);
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+    </style>
+</head>
+<body class="text-gray-800 flex flex-col justify-between min-h-screen p-3 md:p-6">
+
+    <!-- Header -->
+    <header class="max-w-3xl mx-auto w-full text-center my-3">
+        <div class="inline-flex items-center gap-1.5 bg-amber-300 text-amber-950 text-xs font-extrabold px-3 py-1 rounded-full mb-2 shadow">
+            <i class="fa-solid fa-fan"></i> 高校日本史探究 プリントNo.17(1)(2) 完全網羅
+        </div>
+        <h1 class="text-2xl md:text-3xl font-extrabold text-white tracking-wide flex items-center justify-center gap-2">
+            <span>平安時代の文化（弘仁・貞観／国風）クイズ</span>
+        </h1>
+        <p class="text-purple-100 text-xs md:text-sm mt-1">密教（最澄・空海）・勅撰漢詩集・一木造・三筆から、浄土教・かな文学・寝殿造・寄木造・三蹟まで完全攻略！</p>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-2xl mx-auto w-full flex-grow flex items-center justify-center">
+
+        <!-- START SCREEN -->
+        <div id="start-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center transition-all duration-300">
+            <div class="text-5xl text-purple-700 mb-3 flex justify-center gap-3">
+                <i class="fa-solid fa-dharmachakra"></i><i class="fa-solid fa-scroll"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-2">日本史文化史マスタークイズ</h2>
+            <p class="text-gray-600 text-xs md:text-sm mb-5 leading-relaxed">
+                全20問の4択形式問題です。<br>
+                プリントNo.17(1)「弘仁・貞観文化（密教・大学別曹・三筆・一木造）」とNo.17(2)「国風文化（浄土教・本地垂迹説・かな文学・寝殿造・貴族の生活・寄木造・三蹟）」の全範囲を完全網羅！
+            </p>
+
+            <div class="bg-purple-50/90 rounded-2xl p-4 mb-6 text-left border border-purple-200">
+                <h3 class="font-bold text-purple-900 text-xs md:text-sm mb-2 flex items-center gap-1.5">
+                    <i class="fa-solid fa-star text-amber-500"></i> このクイズの特徴
+                </h3>
+                <ul class="text-xs text-purple-950 space-y-1.5">
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> Web Audio APIによる正解・不正解のBGM効果音付き（消音切替可）</li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> <b>出題順・正解の選択肢番号（1〜4番）は毎回完全ランダムシャッフル！</b></li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> 三筆と三蹟・一木造と寄木造・大学別曹・作品と作者の要点まとめカード付き</li>
+                </ul>
+            </div>
+
+            <button onclick="startQuiz()" class="pulse-animation w-full bg-gradient-to-r from-purple-700 to-pink-600 hover:from-purple-600 hover:to-pink-500 text-white font-black text-lg py-3.5 px-8 rounded-2xl shadow-lg hover:shadow-purple-500/40 transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-play"></i> テストを開始する！
+            </button>
+        </div>
+
+        <!-- QUIZ SCREEN -->
+        <div id="quiz-screen" class="glass-card rounded-3xl p-5 md:p-7 shadow-2xl w-full hidden transition-all duration-300">
+            <!-- Progress & Stats -->
+            <div class="flex justify-between items-center mb-3 pb-3 border-b border-gray-200">
+                <div class="flex items-center gap-2">
+                    <span id="question-number" class="bg-purple-700 text-white text-xs font-bold px-3 py-1 rounded-full">Q.1 / 20</span>
+                    <span id="combo-badge" class="hidden bg-amber-500 text-white text-xs font-bold px-2 py-0.5 rounded-full animate-bounce">
+                        <i class="fa-solid fa-fire"></i> <span id="combo-count">0</span> コンボ!
+                    </span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button id="sound-toggle-btn" onclick="toggleSound()" title="効果音オン/オフ" class="text-gray-500 hover:text-purple-700 text-sm px-2 py-1 rounded-lg bg-gray-100">
+                        <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+                    </button>
+                    <div class="text-sm font-bold text-gray-600">
+                        スコア: <span id="current-score" class="text-purple-700 font-black text-lg">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-gray-200 rounded-full h-2 mb-5 overflow-hidden">
+                <div id="progress-bar" class="bg-purple-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <!-- Question Text -->
+            <div class="mb-5">
+                <span id="question-category" class="text-xs font-bold text-purple-700 tracking-wider uppercase">平安時代の文化 (No.17)</span>
+                <h3 id="question-text" class="text-base md:text-lg font-bold text-gray-800 mt-1 leading-snug whitespace-pre-line">
+                    問題文がここに入ります。
+                </h3>
+            </div>
+
+            <!-- Options -->
+            <div id="options-container" class="space-y-2.5 mb-5">
+                <!-- Option buttons generated by JS -->
+            </div>
+
+            <!-- Feedback Area (Explanation) -->
+            <div id="explanation-card" class="hidden bg-slate-800 text-white rounded-2xl p-4 mb-4 border border-slate-700">
+                <div class="flex items-center gap-2 mb-1">
+                    <span id="result-icon" class="text-xl"></span>
+                    <h4 id="result-text" class="font-extrabold text-sm md:text-base">正解！</h4>
+                </div>
+                <p id="explanation-text" class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                    解説文がここに入ります。
+                </p>
+            </div>
+
+            <!-- Next Button -->
+            <button id="next-btn" onclick="nextQuestion()" class="hidden w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-6 rounded-xl shadow transition-all flex items-center justify-center gap-2">
+                次へ進む <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- RESULT SCREEN -->
+        <div id="result-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center hidden transition-all duration-300">
+            <div id="result-badge" class="inline-block p-4 rounded-full bg-amber-100 text-amber-500 text-4xl mb-3 shadow-inner">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-1">テスト結果</h2>
+            <p id="result-rank" class="text-xs md:text-sm font-bold text-purple-700 mb-4">ランク判定中...</p>
+
+            <div class="bg-purple-50/90 rounded-2xl p-5 mb-5 border border-purple-200">
+                <div class="text-xs text-purple-800 font-bold uppercase tracking-wider mb-1">最終スコア</div>
+                <div class="text-4xl md:text-5xl font-black text-purple-950 mb-1">
+                    <span id="final-score">0</span> <span class="text-base font-normal text-purple-800">/ 100 点</span>
+                </div>
+                <p id="correct-count-text" class="text-xs text-purple-900">20問中 0問 正解</p>
+            </div>
+
+            <div id="result-comment" class="bg-white p-4 rounded-xl border border-gray-200 text-xs md:text-sm text-gray-700 mb-5 text-left leading-relaxed">
+                コメント
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <button onclick="startQuiz()" class="flex-1 bg-purple-700 hover:bg-purple-600 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-rotate-right"></i> もう一度挑戦
+                </button>
+                <button onclick="toggleMnemonicsModal()" class="flex-1 bg-amber-600 hover:bg-amber-500 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-lightbulb"></i> プリント17要点まとめ
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-3xl mx-auto w-full text-center mt-4 text-purple-100/80 text-xs">
+        高校日本史探究 授業プリントNo.17(1)(2)「平安時代の文化」対応クイズアプリ
+    </footer>
+
+    <!-- Mnemonics Modal (暗記ポイント) -->
+    <div id="mnemonics-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative max-h-[85vh] overflow-y-auto">
+            <button onclick="toggleMnemonicsModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-lg font-black text-gray-800 mb-1 flex items-center gap-2">
+                <i class="fa-solid fa-key text-purple-600"></i> 平安時代の文化（No.17）要点まとめ
+            </h3>
+            <p class="text-xs text-gray-500 mb-4">弘仁・貞観文化（9世紀）と国風文化（10〜11世紀）の比較整理！</p>
+
+            <div class="space-y-2.5 text-xs text-gray-700">
+                <div class="p-3 bg-purple-50 rounded-xl border border-purple-200">
+                    <span class="font-bold text-purple-900 block mb-1">🔮 弘仁・貞観文化（9世紀：唐風・密教中心）</span>
+                    <ul class="list-disc list-inside space-y-1 text-purple-950">
+                        <li><b>密教の二宗</b>：<b>最澄</b>（天台宗・比叡山延暦寺・大乗戒壇・『山家学生式』『顕戒論』／弟子の<b>円仁</b>『入唐求法巡礼行記』・<b>円珍</b>で台密化）と<b>空海</b>（真言宗・高野山金剛峯寺・教王護国寺〔東寺〕＝東密・『三教指帰』『十住心論』『文鏡秘府論』『性霊集』・綜芸種智院）。</li>
+                        <li><b>神仏習合と修験道</b>：神宮寺・神前読経・八幡神信仰（薬師寺僧形八幡神像・神功皇后像）、密教と山岳信仰が結びついた<b>修験道</b>。</li>
+                        <li><b>文章経国・教育・文学</b>：勅撰三漢詩集（『<b>凌雲集</b>』『<b>文華秀麗集</b>』『<b>経国集</b>』）、菅原道真（『菅家文草』『類聚国史』）、景戒『<b>日本霊異記</b>』（最古の説話集）、大学別曹（和気氏＝<b>弘文院</b>、藤原氏＝<b>勧学院</b>、橘氏＝<b>学館院</b>、在原氏＝<b>奨学院</b>）。</li>
+                        <li><b>美術・書道</b>：密教建築（<b>室生寺</b>金堂・五重塔）、<b>一木造</b>（神護寺薬師如来像・観心寺如意輪観音像・元興寺薬師如来像・法華寺十一面観音像）、絵画（神護寺・東寺両界曼荼羅、園城寺不動明王像〔黄不動〕、青蓮院不動明王像）、<b>三筆</b>（<b>嵯峨天皇・空海</b>『風信帖』・<b>橘逸勢</b>）。</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-pink-50 rounded-xl border border-pink-200">
+                    <span class="font-bold text-pink-900 block mb-1">🌸 国風文化（10〜11世紀：日本的・浄土教・かな文学）</span>
+                    <ul class="list-disc list-inside space-y-1 text-pink-950">
+                        <li><b>浄土教と信仰</b>：社会不安と<b>末法思想</b>（1052年＝永承7年が末法第1年）、<b>空也</b>（市聖）、<b>源信</b>（恵心僧都）『<b>往生要集</b>』、往生伝（慶滋保胤『日本往生極楽記』・三善為康『拾遺往生伝』）、<b>本地垂迹説</b>（仏が仮に神の姿で現れる）、<b>御霊信仰</b>（863年神泉苑の御霊会・菅原道真の天神信仰・京都祇園祭）、経塚（道長の金峰山経筒）。天台宗は<b>山門派</b>（延暦寺・円仁系）と<b>寺門派</b>（園城寺・円珍系）に分裂。</li>
+                        <li><b>かな文学の開花</b>：勅撰和歌集『<b>古今和歌集</b>』（紀貫之ら）・『和漢朗詠集』（藤原公任）、物語（『竹取物語』『伊勢物語』『宇津保物語』『落窪物語』、紫式部『<b>源氏物語</b>』、『栄花物語』）、日記・随筆（紀貫之『<b>土佐日記</b>』、藤原道綱の母『<b>蜻蛉日記</b>』、清少納言『<b>枕草子</b>』、和泉式部日記、紫式部日記、菅原孝標の女『<b>更級日記</b>』）、源順『倭名類聚抄』、藤原明衡『本朝文粋』『新猿楽記』『明衡往来』。</li>
+                        <li><b>生活・美術・書道</b>：<b>寝殿造</b>、服装（男性：<b>束帯・衣冠</b>・直衣・狩衣／女性：<b>女房装束</b>〔十二単〕・小袿と袴／庶民：水干・直垂）、儀式（男子<b>元服</b>・女子<b>裳着</b>）、物忌・方違（陰陽道）。建築（<b>平等院鳳凰堂</b>・法界寺阿弥陀堂・醍醐寺五重塔）、<b>定朝</b>による<b>寄木造</b>の完成（平等院鳳凰堂阿弥陀如来像）、高野山聖衆来迎図、<b>三蹟</b>（<b>小野道風</b>『屏風土代』・<b>藤原佐理</b>『離洛帖』・<b>藤原行成</b>『白氏詩巻』）。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <button onclick="toggleMnemonicsModal()" class="w-full mt-5 bg-slate-800 text-white font-bold py-2.5 rounded-xl text-sm">
+                閉じる
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Sound & Quiz Logic -->
+    <script>
+        // ==========================================
+        // Web Audio API Sound Effects & BGM System
+        // ==========================================
+        class SoundManager {
+            constructor() {
+                this.ctx = null;
+                this.enabled = true;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioContext();
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            playTone(freq, type, startTime, duration, volume = 0.2) {
+                if (!this.enabled || !this.ctx) return;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, startTime);
+
+                gain.gain.setValueAtTime(volume, startTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+
+                osc.start(startTime);
+                osc.stop(startTime + duration);
+            }
+
+            // 正解チャイム
+            playCorrect() {
+                this.init();
+                if (!this.enabled) return;
+                const now = this.ctx.currentTime;
+                this.playTone(587.33, 'triangle', now, 0.14, 0.25);        // D5
+                this.playTone(739.99, 'triangle', now + 0.08, 0.14, 0.25); // F#5
+                this.playTone(880.00, 'triangle', now + 0.16, 0.14, 0.25); // A5
+                this.playTone(1174.66, 'sine', now + 0.24, 0.4, 0.28);     // D6
+            }
+
+            // 不正解ブザー音
+            playWrong() {
+                this.init();
+                if (!this.enabled) return;
+                const now = this.ctx.currentTime;
+                this.playTone(164.81, 'sawtooth', now, 0.2, 0.2);          // E3
+                this.playTone(130.81, 'sawtooth', now + 0.18, 0.35, 0.22); // C3
+            }
+
+            // テスト完了ファンファーレ
+            playFinish() {
+                this.init();
+                if (!this.enabled) return;
+                const now = this.ctx.currentTime;
+                const notes = [587.33, 739.99, 880.00, 1174.66, 880.00, 1174.66];
+                notes.forEach((freq, i) => {
+                    this.playTone(freq, 'triangle', now + i * 0.11, i === notes.length - 1 ? 0.5 : 0.16, 0.22);
+                });
+            }
+        }
+
+        const sound = new SoundManager();
+
+        function toggleSound() {
+            sound.enabled = !sound.enabled;
+            const icon = document.getElementById('sound-icon');
+            if (sound.enabled) {
+                icon.className = 'fa-solid fa-volume-high text-purple-700';
+                sound.init();
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark text-gray-400';
+            }
+        }
+
+        // ==========================================
+        // Master Quiz Data (20 Questions - Sheet No.17(1)&(2))
+        // ==========================================
+        const rawQuizData = [
+            {
+                category: "1. 弘仁・貞観文化と最澄・天台宗 (No.17-1)",
+                question: "桓武天皇の庇護を受けて比叡山延暦寺を拠点に天台宗を開き、大乗戒壇の設立運動を行って『山家学生式』や『顕戒論』を著した僧は誰か？",
+                correctAnswer: "最澄（さいちょう）",
+                dummyAnswers: [
+                    "空海（くうかい）",
+                    "円珍（えんちん）",
+                    "源信（げんしん）"
+                ],
+                explanation: "最澄（伝教大師）は804年の遣唐使で入唐して天台宗を学び、比叡山延暦寺を本拠としました。大乗戒壇の設立を訴えて『山家学生式』『顕戒論』を著し、没後に設立が許可されました。"
+            },
+            {
+                category: "2. 空海と真言宗・東密 (No.17-1)",
+                question: "嵯峨天皇の庇護を受けて高野山金剛峯寺や教王護国寺（東寺）を拠点に真言宗（東密）を開き、民間教育機関の綜芸種智院を設立したほか、『三教指帰』『十住心論』『文鏡秘府論』などを著した僧は誰か？",
+                correctAnswer: "空海（くうかい）",
+                dummyAnswers: [
+                    "円仁（えんにん）",
+                    "最澄（さいちょう）",
+                    "空也（くうや）"
+                ],
+                explanation: "空海（弘法大師）は804年に入唐して長安の青龍寺で密教を学び、帰国後に高野山金剛峯寺を創建、さらに嵯峨天皇から平安京の東寺（教王護国寺）を賜って真言密教（東密）を大成しました。"
+            },
+            {
+                category: "3. 台密の展開と円仁・円珍 (No.17-1)",
+                question: "最澄の没後、天台宗の密教化（台密）を進めた弟子のうち、唐での求法の旅を『入唐求法巡礼行記』に記した僧と、園城寺（三井寺）を再興した僧の組み合わせとして正しいものはどれか？",
+                correctAnswer: "『入唐求法巡礼行記』：円仁 ／ 園城寺（三井寺）再興：円珍",
+                dummyAnswers: [
+                    "『入唐求法巡礼行記』：円珍 ／ 園城寺（三井寺）再興：円仁",
+                    "『入唐求法巡礼行記』：空海 ／ 園城寺（三井寺）再興：景戒",
+                    "『入唐求法巡礼行記』：源信 ／ 園城寺（三井寺）再興：空也"
+                ],
+                explanation: "円仁は838年の最後の遣唐使で入唐し『入唐求法巡礼行記』を著しました（延暦寺＝山門派の祖）。一方、円珍は園城寺（三井寺）を再興しました（寺門派の祖）。両者によって天台宗の密教化（台密）が完成しました。"
+            },
+            {
+                category: "4. 神仏習合と修験道の成立 (No.17-1)",
+                question: "平安時代初期における神仏習合の進展や信仰に関する説明として、誤っているものはどれか？",
+                correctAnswer: "神が本来の姿（本地）であり、仏は日本の民衆を救うために仮に現れた姿（垂迹）であるとする神本仏迹説が広まった。",
+                dummyAnswers: [
+                    "神社の境内に神宮寺が建てられ、神前で仏教の経典を読み上げる神前読経が行われた。",
+                    "大仏造立にも関わった八幡神が仏教の守護神として信仰され、薬師寺僧形八幡神像などの彫刻がつくられた。",
+                    "密教の呪術的要素と日本古来の山岳信仰が結びつき、山林で修行を行う修験道（しゅげんどう）が成立した。"
+                ],
+                explanation: "平安時代に広まったのは「本地垂迹説（ほんじすいじゃくせつ）」で、「仏（本地）が本来の姿であり、日本の神（垂迹）は仏が仮の姿で現れたもの」という考え方です（神本仏迹説は鎌倉〜室町時代の反本地垂迹説にみられる逆転思想）。"
+            },
+            {
+                category: "5. 文章経国思想と勅撰三漢詩集 (No.17-1)",
+                question: "9世紀の嵯峨天皇から淳和天皇の時代に、文章（漢文学）は国家を治める大事業であるとする「文章経国（もんじょうけいこく）」の思想のもとで編纂された三つの勅撰漢詩集（勅撰三集）の組み合わせとして正しいものはどれか？",
+                correctAnswer: "『凌雲集』・『文華秀麗集』・『経国集』",
+                dummyAnswers: [
+                    "『懐風藻』・『菅家文草』・『性霊集』",
+                    "『古今和歌集』・『後撰和歌集』・『拾遺和歌集』",
+                    "『和漢朗詠集』・『本朝文粋』・『新猿楽記』"
+                ],
+                explanation: "9世紀前半の勅撰三漢詩集は、小野岑守ら編の『凌雲集』（814）、藤原冬嗣ら編の『文華秀麗集』（818）、良峯安世ら編の『経国集』（827）の三つです。"
+            },
+            {
+                category: "6. 大学別曹（有力氏族の寄宿舎） (No.17-1)",
+                question: "平安時代初期、有力氏族が大学寮で学ぶ一族の子弟のために設けた寄宿舎・教育施設である「大学別曹」について、氏族と施設名の組み合わせとして誤っているものはどれか？",
+                correctAnswer: "橘氏 ―― 奨学院（しょうがくいん）",
+                dummyAnswers: [
+                    "和気氏 ―― 弘文院（こうぶんいん）",
+                    "藤原氏 ―― 勧学院（かんがくいん）",
+                    "在原氏 ―― 奨学院（しょうがくいん）"
+                ],
+                explanation: "大学別曹の正しい組み合わせは、和気氏＝弘文院、藤原氏＝勧学院、橘氏＝学館院（がっかんいん）、在原氏＝奨学院（しょうがくいん）です。また空海が庶民教育のために開いたのは「綜芸種智院（しゅげいしゅちいん）」です。"
+            },
+            {
+                category: "7. 弘仁・貞観文化の説話集と史書 (No.17-1)",
+                question: "薬師寺の僧・景戒（きょうかい）が著した日本最古の仏教説話集と、菅原道真が『六国史』の記事を事項別に分類して編纂した歴史書の組み合わせとして正しいものはどれか？",
+                correctAnswer: "説話集：『日本霊異記』 ／ 史書：『類聚国史』",
+                dummyAnswers: [
+                    "説話集：『今昔物語集』 ／ 史書：『日本三代実録』",
+                    "説話集：『日本往生極楽記』 ／ 史書：『大鏡』",
+                    "説話集：『宇治拾遺物語』 ／ 史書：『古事記』"
+                ],
+                explanation: "景戒の『日本霊異記（にほんりょういき）』は日本最古の説話集（因果応報の仏教説話）です。また菅原道真は六国史を項目別に再編した『類聚国史（るいじゅうこくし）』や漢詩文集『菅家文草』を著しました。"
+            },
+            {
+                category: "8. 弘仁・貞観文化の建築・彫刻（一木造） (No.17-1)",
+                question: "弘仁・貞観文化の建築および一木造（いちぼくづくり）の彫刻に関する説明として、誤っているものはどれか？",
+                correctAnswer: "平等院鳳凰堂阿弥陀如来像は、一本の檜から彫り出す一木造の最高傑作として知られる。",
+                dummyAnswers: [
+                    "奈良の室生寺は山岳寺院（女人高野とも呼ばれる）で、山の斜面に建てられた金堂や五重塔が残る。",
+                    "一木造の代表作には、神護寺薬師如来像、観心寺如意輪観音像、元興寺薬師如来像、法華寺十一面観音像などがある。",
+                    "一木造では乾燥によるひび割れを防ぐため、像の背面や底面から内部をくり抜く「内ぐり（うちぐり）」が施された。"
+                ],
+                explanation: "平等院鳳凰堂の阿弥陀如来像（定朝作）は、国風文化期に完成した「寄木造（よせぎづくり）」の代表作です！弘仁・貞観文化期は一本の木から彫り出す「一木造」が主流でした。"
+            },
+            {
+                category: "9. 弘仁・貞観文化の絵画・書道（三筆） (No.17-1)",
+                question: "弘仁・貞観文化の絵画および書道（「三筆」）に関する組み合わせとして、正しいものはどれか？",
+                correctAnswer: "三筆：嵯峨天皇・空海・橘逸勢 ／ 代表的絵画：神護寺・東寺両界曼荼羅、園城寺不動明王像（黄不動）",
+                dummyAnswers: [
+                    "三筆：小野道風・藤原佐理・藤原行成 ／ 代表的絵画：高野山聖衆来迎図、平等院鳳凰堂扉絵",
+                    "三筆：嵯峨天皇・最澄・菅原道真 ／ 代表的絵画：法隆寺金堂壁画、高松塚古墳壁画",
+                    "三筆：空海・小野妹子・阿倍仲麻呂 ／ 代表的絵画：鳥毛立女屏風、薬師寺吉祥天像"
+                ],
+                explanation: "唐風の雄渾な書風で知られる「三筆」は「嵯峨天皇・空海（『風信帖』）・橘逸勢」の3人です（国風文化の和様書道「三蹟」＝小野道風・藤原佐理・藤原行成と混同しないようにしましょう）。密教絵画には両界曼荼羅や園城寺の黄不動、青蓮院の青不動などがあります。"
+            },
+            {
+                category: "10. 末法思想と浄土教の流行 (No.17-2)",
+                question: "10世紀後半から11世紀にかけて浄土教（阿弥陀仏にすがり極楽往生を願う信仰）が貴族や庶民に広く流行した背景・人物に関する記述として、誤っているものはどれか？",
+                correctAnswer: "1052年（永承7年）に末法に入るとされたため、天台宗の僧・空也が『往生要集』を著して六道輪廻と極楽浄土の姿を説いた。",
+                dummyAnswers: [
+                    "摂関政治期の政変や疫病・災害などの社会不安を背景に、釈迦入滅から2000年後に仏法が衰えるという末法思想が広まった。",
+                    "10世紀半ば、空也（くうや）は市中で踊り念仏を唱えて庶民に浄土教を広め、「市聖（いちのひじり）」と呼ばれた。",
+                    "天台宗の僧・源信（恵心僧都）は『往生要集』を著し、観想念仏と口称念仏による極楽往生の道を説いた。"
+                ],
+                explanation: "『往生要集』を著したのは「源信（げんしん：恵心僧都）」です！空也（市聖）は10世紀半ばに京都の市中で踊り念仏を広めた僧ですので、二人の業績を区別して覚えましょう。"
+            },
+            {
+                category: "11. 御霊信仰と天台宗の分裂・経塚 (No.17-2)",
+                question: "国風文化期の宗教・信仰に関する説明として、正しいものはどれか？",
+                correctAnswer: "怨霊や疫病神を鎮める御霊信仰が広まり、863年に神泉苑で最初の御霊会が行われたほか、菅原道真を祀る天神信仰や京都の祇園祭が成立した。",
+                dummyAnswers: [
+                    "天台宗は最澄の死後、空海を祖とする山門派（延暦寺）と、最澄を祖とする寺門派（東寺）に分裂した。",
+                    "末法の世に備えて経典を土中に埋める経塚がつくられ、聖武天皇が奈良の東大寺に経筒を埋納した。",
+                    "慶滋保胤が『拾遺往生伝』を、三善為康が『日本往生極楽記』を著して往生人の伝記をまとめた。"
+                ],
+                explanation: "天台宗は円仁の門流（山門派・延暦寺）と円珍の門流（寺門派・園城寺）に分裂しました。経塚は藤原道長が吉野の金峰山に経筒を埋納したものが有名です。また往生伝は慶滋保胤が『日本往生極楽記』、三善為康が『拾遺往生伝』を著しました。"
+            },
+            {
+                category: "12. かな文字の発達と勅撰和歌集 (No.17-2)",
+                question: "万葉がなをもとに平がな・片かなが発達した国風文化期において、905年に醍醐天皇の命で紀貫之らが撰進した最初の勅撰和歌集と、藤原公任が漢詩と和歌の名句を集めて編纂した詩歌集の組み合わせとして正しいものはどれか？",
+                correctAnswer: "最初の勅撰和歌集：『古今和歌集』 ／ 藤原公任の詩歌集：『和漢朗詠集』",
+                dummyAnswers: [
+                    "最初の勅撰和歌集：『新古今和歌集』 ／ 藤原公任の詩歌集：『懐風藻』",
+                    "最初の勅撰和歌集：『万葉集』 ／ 藤原公任の詩歌集：『経国集』",
+                    "最初の勅撰和歌集：『拾遺和歌集』 ／ 藤原公任の詩歌集：『本朝文粋』"
+                ],
+                explanation: "905年（延喜5年）に紀貫之・凡河内躬恒らが編纂した初の勅撰和歌集が『古今和歌集』（仮名序は紀貫之）です。また藤原公任（きんとう）は朗詠に適した漢詩句と和歌をまとめた『和漢朗詠集』を編纂しました。"
+            },
+            {
+                category: "13. 国風文化の物語文学 (No.17-2)",
+                question: "国風文化期に成立した物語文学に関する説明として、誤っているものはどれか？",
+                correctAnswer: "『竹取物語』は現存最古の歌物語であり、在原業平をモデルとした主人公の恋愛遍歴を描いている。",
+                dummyAnswers: [
+                    "『竹取物語』は現存最古の作り物語（作者未詳）であり、かぐや姫の物語を描いている。",
+                    "紫式部が著した『源氏物語』は、光源氏とその一族の栄華と苦悩を描いた長編小説である。",
+                    "藤原道長の栄華を中心に描いた歴史物語『栄花物語』は、赤染衛門らの作と伝えられている。"
+                ],
+                explanation: "在原業平をモデルとした歌物語は『伊勢物語』です！『竹取物語』は「物語の出で来はじめの祖（おや）」とされる現存最古の作り物語（作者未詳）です。"
+            },
+            {
+                category: "14. 国風文化の日記・随筆・その他の漢文作品 (No.17-2)",
+                question: "国風文化期の日記・随筆および漢文作品と作者の組み合わせとして、誤っているものはどれか？",
+                correctAnswer: "『蜻蛉日記（かげろうにっき）』 ―― 清少納言",
+                dummyAnswers: [
+                    "『土佐日記（とさにっき）』 ―― 紀貫之（きのつらゆき）",
+                    "『更級日記（さらしなにっき）』 ―― 菅原孝標の女（すがわらのたかすえのむすめ）",
+                    "『新猿楽記（しんさるがくき）』『明衡往来』 ―― 藤原明衡（ふじわらのあきひら）"
+                ],
+                explanation: "『蜻蛉日記』の作者は「藤原道綱の母」（兼家の妻）です！清少納言は随筆『枕草子』の作者です。また源順（みなもとのしたごう）による日本最古の分類体漢和辞典『倭名類聚抄』も重要です。"
+            },
+            {
+                category: "15. 貴族の住居：寝殿造（しんでんづくり） (No.17-2)",
+                question: "平安時代の貴族の邸宅様式である「寝殿造」の構造に関する説明として、誤っているものはどれか？",
+                correctAnswer: "敷地の北側に南面して正殿である「釣殿（つりどの）」を建て、その東西と北に対屋（たいのや）を配置した。",
+                dummyAnswers: [
+                    "敷地の中心に南面して正殿である「寝殿（しんでん）」を建て、その東西・北に対屋（たいのや）を配して渡殿（わたどの）で結んだ。",
+                    "寝殿の南側には白砂を敷いた南庭（なんてい）と池・中島を設け、池に突き出た「釣殿（つりどの）」で納涼や月見を行った。",
+                    "寝殿の内部は板敷きで、移動可能な屏風・几帳（きちょう）・簾（すだれ）・畳などを置いて空間を仕切った。"
+                ],
+                explanation: "正殿は「寝殿（しんでん）」であり、「釣殿（つりどの）」は東西の廊の南端から池に突き出して建てられた納涼・観月・舟遊びのための建物です。"
+            },
+            {
+                category: "16. 貴族・庶民の服装と通過儀礼・生活 (No.17-2)",
+                question: "平安時代の貴族および庶民の服装・通過儀礼・生活慣習に関する記述として、誤っているものはどれか？",
+                correctAnswer: "貴族の女性の正装は「束帯（そくたい）」と呼ばれ、男子の成人儀礼は「裳着（もぎ）」と呼ばれた。",
+                dummyAnswers: [
+                    "貴族の男性の正装は「束帯」、略装は「衣冠（いかん）」や日常着の「直衣（のうし）」、狩猟や旅行用の「狩衣（かりぎぬ）」などがあった。",
+                    "貴族の女性の正装は「女房装束（十二単）」であり、庶民は「水干（すいかん）」や「直垂（ひたたれ）」を着用した。",
+                    "男子の成人儀礼は「元服（げんぷく）」、女子の成人儀礼は「裳着（もぎ）」であり、陰陽道に基づく「物忌（ものいみ）」や「方違（かたたがえ）」が行われた。"
+                ],
+                explanation: "男性の正装が「束帯」、女性の正装が「女房装束（十二単）」です。また男子の成人儀礼が「元服」、女子の成人儀礼が「裳着（初めて腰に裳をつける儀式）」です。"
+            },
+            {
+                category: "17. 国風文化の建築：阿弥陀堂と五重塔 (No.17-2)",
+                question: "国風文化期の代表的な仏教建築に関する説明として、誤っているものはどれか？",
+                correctAnswer: "平等院鳳凰堂は、藤原道長が自らの別荘を改めて建立した日本最大の木造仏殿である。",
+                dummyAnswers: [
+                    "平等院鳳凰堂は、藤原道長の宇治の別荘を子の藤原頼通が寺院に改め、1053年に完成させた阿弥陀堂である。",
+                    "京都郊外の日野にある法界寺阿弥陀堂は、日野資業が創建した阿弥陀堂建築の代表例である。",
+                    "醍醐寺五重塔は、京都府に残る平安時代中期の代表的な木造塔婆である。"
+                ],
+                explanation: "平等院鳳凰堂（1053年完成）を建立したのは、道長の子である関白「藤原頼通（ふじわらのよりみち）」です（道長が建てたのは京都の法成寺です）。"
+            },
+            {
+                category: "18. 寄木造の完成と仏師・定朝 (No.17-2)",
+                question: "平等院鳳凰堂の本尊である阿弥陀如来像を制作し、複数の木材を組み合わせて分業制作や大型化を可能にする「寄木造（よせぎづくり）」の技法を完成させた仏師は誰か？",
+                correctAnswer: "定朝（じょうちょう）",
+                dummyAnswers: [
+                    "運慶（うんけい）",
+                    "鞍作鳥（くらつくりのとり）",
+                    "快慶（かいけい）"
+                ],
+                explanation: "仏師・定朝（じょうちょう）は、複数の木材を接合して彫り上げる「寄木造」を完成させ、穏やかで円満な和様彫刻（定朝様）を確立しました。"
+            },
+            {
+                category: "19. 国風文化の絵画と和様書道「三蹟」 (No.17-2)",
+                question: "国風文化の和様書道を大成した「三蹟（さんせき）」の3人と、それぞれの代表的な書跡の組み合わせとして正しいものはどれか？",
+                correctAnswer: "小野道風（『屏風土代』）・藤原佐理（『離洛帖』）・藤原行成（『白氏詩巻』）",
+                dummyAnswers: [
+                    "嵯峨天皇（『李嶠雑詠』）・空海（『風信帖』）・橘逸勢（『伊都内親王願文』）",
+                    "紀貫之（『土佐日記』）・藤原公任（『和漢朗詠集』）・菅原道真（『菅家文草』）",
+                    "最澄（『顕戒論』）・円仁（『入唐求法巡礼行記』）・源信（『往生要集』）"
+                ],
+                explanation: "優美な和様書道を完成させた「三蹟」は、小野道風（おののみちかぜ：『屏風土代』）、藤原佐理（ふじわらのすけまさ：『離洛帖』）、藤原行成（ふじわらのゆきなり：『白氏詩巻』）の3人です！"
+            },
+            {
+                category: "20. プリントNo.17(1)(2) 総合比較問題 (No.17)",
+                question: "9世紀の「弘仁・貞観文化」と10〜11世紀の「国風文化」の特徴を正しく対比したものはどれか？",
+                correctAnswer: "弘仁・貞観文化は唐文化の影響が強く密教・漢文学・一木造・三筆が栄えたのに対し、国風文化は日本的な情緒を重んじ浄土教・かな文学・寄木造・三蹟が栄えた。",
+                dummyAnswers: [
+                    "弘仁・貞観文化は浄土教とかな文学が中心であったのに対し、国風文化は遣唐使を通じて唐風の漢詩文と密教が全盛となった。",
+                    "弘仁・貞観文化は寄木造と寝殿造が完成した時代であり、国風文化は一木造と校倉造が主流となった時代である。",
+                    "弘仁・貞観文化は小野道風らの三蹟が活躍し、国風文化は嵯峨天皇や空海らの三筆が活躍した。"
+                ],
+                explanation: "9世紀（唐風・密教・漢詩文・一木造・三筆）＝弘仁・貞観文化、10〜11世紀（和風・浄土教・かな文学・寝殿造・寄木造・三蹟）＝国風文化の対比を完璧にマスターしましたね！"
+            }
+        ];
+
+        // State variables
+        let quizData = [];
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let correctNum = 0;
+        let combo = 0;
+        let isAnswered = false;
+
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const mnemonicsModal = document.getElementById('mnemonics-modal');
+
+        // Fisher-Yates Shuffle Utility
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Initialize and randomize quiz questions & options
+        function prepareQuizData() {
+            const shuffledQuestions = shuffleArray(rawQuizData);
+            
+            quizData = shuffledQuestions.map(q => {
+                const allOptions = [q.correctAnswer, ...q.dummyAnswers];
+                const shuffledOptions = shuffleArray(allOptions);
+                const correctIndex = shuffledOptions.indexOf(q.correctAnswer);
+
+                return {
+                    category: q.category,
+                    question: q.question,
+                    options: shuffledOptions,
+                    answer: correctIndex,
+                    explanation: q.explanation
+                };
+            });
+        }
+
+        function startQuiz() {
+            sound.init();
+            prepareQuizData();
+
+            currentQuestionIdx = 0;
+            score = 0;
+            correctNum = 0;
+            combo = 0;
+            isAnswered = false;
+
+            startScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+
+            updateScoreDisplay();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            isAnswered = false;
+            const q = quizData[currentQuestionIdx];
+
+            // Progress bar
+            const progressPct = ((currentQuestionIdx + 1) / quizData.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPct}%`;
+            document.getElementById('question-number').textContent = `Q.${currentQuestionIdx + 1} / ${quizData.length}`;
+            document.getElementById('question-category').textContent = q.category;
+            document.getElementById('question-text').textContent = q.question;
+
+            // Reset explanation card & next button
+            document.getElementById('explanation-card').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+
+            // Render option buttons
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-3.5 md:p-4 rounded-xl border border-gray-200 bg-white hover:bg-purple-50 hover:border-purple-300 font-bold text-xs md:text-sm text-gray-700 transition-all flex items-center justify-between shadow-sm group';
+                btn.onclick = () => checkAnswer(idx);
+
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-full bg-slate-100 group-hover:bg-purple-700 group-hover:text-white text-gray-500 font-bold text-xs flex items-center justify-center transition-colors shrink-0">
+                            ${idx + 1}
+                        </span>
+                        <span>${optText}</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-gray-300 group-hover:text-purple-700 transition-colors ml-2"></i>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = quizData[currentQuestionIdx];
+            const isCorrect = (selectedIndex === q.answer);
+            const buttons = document.getElementById('options-container').querySelectorAll('button');
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-purple-50', 'hover:border-purple-300');
+
+                if (idx === q.answer) {
+                    btn.classList.add('bg-green-100', 'border-green-500', 'text-green-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-green-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-check"></i>';
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.add('bg-rose-100', 'border-rose-400', 'text-rose-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-rose-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                }
+            });
+
+            const explanationCard = document.getElementById('explanation-card');
+            const resultIcon = document.getElementById('result-icon');
+            const resultText = document.getElementById('result-text');
+            const explanationText = document.getElementById('explanation-text');
+
+            if (isCorrect) {
+                sound.playCorrect();
+                score += 5; // 100 / 20 = 5 points per question
+                correctNum++;
+                combo++;
+
+                resultIcon.className = 'fa-solid fa-circle-check text-green-400 text-xl';
+                resultText.textContent = '正解！素晴らしい！';
+                resultText.className = 'font-extrabold text-sm md:text-base text-green-300';
+            } else {
+                sound.playWrong();
+                combo = 0;
+
+                resultIcon.className = 'fa-solid fa-circle-xmark text-rose-400 text-xl';
+                resultText.textContent = `不正解... 正解は「${q.options[q.answer]}」`;
+                resultText.className = 'font-extrabold text-sm md:text-base text-rose-300';
+            }
+
+            explanationText.textContent = q.explanation;
+            explanationCard.classList.remove('hidden');
+
+            updateScoreDisplay();
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function updateScoreDisplay() {
+            document.getElementById('current-score').textContent = Math.round(score);
+            const comboBadge = document.getElementById('combo-badge');
+            if (combo > 1) {
+                document.getElementById('combo-count').textContent = combo;
+                comboBadge.classList.remove('hidden');
+            } else {
+                comboBadge.classList.add('hidden');
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestionIdx++;
+            if (currentQuestionIdx < quizData.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            sound.playFinish();
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+
+            const finalScoreVal = Math.round(score);
+            document.getElementById('final-score').textContent = finalScoreVal;
+            document.getElementById('correct-count-text').textContent = `20問中 ${correctNum}問 正解`;
+
+            const rankEl = document.getElementById('result-rank');
+            const commentEl = document.getElementById('result-comment');
+            const badgeEl = document.getElementById('result-badge');
+
+            if (finalScoreVal === 100) {
+                rankEl.textContent = '🏆 SSSランク：平安文化史完全制覇マスター！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-amber-100 text-amber-500 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-crown"></i>';
+                commentEl.innerHTML = 'パーフェクト達成！弘仁・貞観文化の密教・三筆・一木造から、国風文化の浄土教・かな文学・寝殿造・寄木造・三蹟まで完璧にマスターしました！';
+            } else if (finalScoreVal >= 80) {
+                rankEl.textContent = '🥇 Sランク：合格点達成！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-purple-100 text-purple-700 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-award"></i>';
+                commentEl.innerHTML = '素晴らしい成績です！弘仁・貞観文化と国風文化の時代区分や作品・作者の違いがしっかり身についています！';
+            } else if (finalScoreVal >= 60) {
+                rankEl.textContent = '🥈 Aランク：あと一歩！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-pink-100 text-pink-600 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-medal"></i>';
+                commentEl.innerHTML = '基本はバッチリです！下の「プリント17要点まとめ」ボタンから、三筆と三蹟・一木造と寄木造・大学別曹・日記文学の作者を確認しましょう！';
+            } else {
+                rankEl.textContent = '🥉 Bランク：復習しよう！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-slate-100 text-slate-500 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-book-open"></i>';
+                commentEl.innerHTML = 'プリントNo.17(1)(2)をもう一度チェック！「最澄と空海」「大学別曹」「三筆と三蹟」「一木造と寄木造」「かな文学と寝殿造」を整理して再挑戦しよう！';
+            }
+        }
+
+        function toggleMnemonicsModal() {
+            mnemonicsModal.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
